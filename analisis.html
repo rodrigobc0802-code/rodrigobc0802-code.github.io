@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis nutricional del menú de McDonald's con Pandas</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #d9261c;
+      --primary-dark: #991b1b;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --border: #e2e8f0;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 4rem;
+    }
+
+    .top-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.25rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      background-color: var(--text);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-back:hover {
+      background-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .badge-author {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      padding: 3rem 1.25rem 3.75rem;
+      text-align: center;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fef08a;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.55rem);
+      line-height: 1.2;
+      max-width: 780px;
+      margin: 0 auto 0.85rem;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      max-width: 650px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: -2rem auto 0;
+      padding: 0 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      box-shadow: var(--shadow);
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 0.85rem;
+      color: var(--text);
+    }
+
+    h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: var(--text);
+    }
+
+    p + p {
+      margin-top: 0.85rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.15rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .stat-number {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      display: block;
+    }
+
+    .hypothesis-box {
+      background: var(--accent-soft);
+      border-left: 5px solid var(--accent);
+      padding: 1.15rem 1.25rem;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #78350f;
+    }
+
+    .steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    .steps-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background: var(--bg);
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.15rem;
+    }
+
+    .chart-block {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .chart-block:first-of-type {
+      margin-top: 0.75rem;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .chart-caption {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .chart-frame {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .chart-frame img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .conclusion-box {
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      border-left: 6px solid var(--success);
+      border-radius: 12px;
+      padding: 1.25rem;
+      color: #14532d;
+    }
+
+    .conclusion-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .conclusion-list {
+      margin-left: 1.25rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    details {
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 0.85rem 1rem;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    pre {
+      margin-top: 0.85rem;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre;
+    }
+
+    .footer-actions {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 1.25rem;
+      }
+
+      .hero {
+        padding: 2.25rem 1rem 2.85rem;
+      }
+
+      .top-bar {
+        padding: 0.75rem 1rem;
+      }
+
+      .badge-author {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <a href="index.html" class="btn-back">&#8592; Volver a index.html</a>
+    <span class="badge-author">Hecho por Ana &middot; Algorithmics</span>
+  </header>
+
+  <section class="hero">
+    <span class="hero-tag">Presentación de Graduación &middot; Análisis de Datos</span>
+    <h1>Análisis nutricional del menú de McDonald's con Pandas</h1>
+    <p>Exploración de porciones, categorías y calorías de todo el menú usando Python y visualización de datos.</p>
+  </section>
+
+  <main class="container">
+
+    <!-- 1. LA BASE DE DATOS -->
+    <section class="card">
+      <span class="section-label">1. La base de datos</span>
+      <h2>¿Qué datos analicé?</h2>
+      <p>
+        Trabajé con la base de datos <strong>menu.csv</strong> (<strong>Análisis nutricional del menú de McDonald's con Pandas</strong>, obtenida de Kaggle), que contiene información nutricional detallada de los productos del menú.
+      </p>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number">260</span>
+          <span class="stat-label">Filas (productos)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">24</span>
+          <span class="stat-label">Columnas (datos nutricionales)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">9</span>
+          <span class="stat-label">Categorías (Category)</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">0</span>
+          <span class="stat-label">Valores nulos</span>
+        </div>
+      </div>
+      <p style="margin-top: 1rem; font-size: 0.95rem; color: var(--muted);">
+        Al clasificar los tamaños de porción (<code>Serving Size</code>), la base quedó dividida en <strong>118 alimentos</strong> (con peso en gramos, que suman <strong>24,109 g</strong> en total) y <strong>142 bebidas</strong> (etiquetadas como <code>cup</code>).
+      </p>
+    </section>
+
+    <!-- 2. MI HIPÓTESIS -->
+    <section class="card">
+      <span class="section-label">2. Mi hipótesis</span>
+      <h2>La idea que quise comprobar</h2>
+      <div class="hypothesis-box">
+        "Las raciones de alimentos con un peso entre <strong>400 g y 500 g</strong> no superan las <strong>1,500 calorías</strong> por porción, mientras que existen bebidas con <strong>0 calorías</strong>."
+      </div>
+    </section>
+
+    <!-- 3. CÓMO LA RESOLVÍ -->
+    <section class="card">
+      <span class="section-label">3. Cómo la resolví</span>
+      <h2>Paso a paso en palabras sencillas</h2>
+      <ul class="steps-list">
+        <li>
+          <span class="step-num">1</span>
+          <div>
+            <strong>Revisé y limpié la tabla:</strong> Verifiqué que las 260 filas y 24 columnas no tuvieran datos vacíos y creé una función para dejar el peso en gramos de los alimentos como número entero y marcar las bebidas como <code>cup</code>.
+          </div>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <div>
+            <strong>Separé los alimentos de las bebidas:</strong> Creé dos grupos distintos: el grupo de <strong>alimentos</strong> (118 productos) y el grupo de <strong>bebidas</strong> (142 productos).
+          </div>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <div>
+            <strong>Filtré y agrupé los resultados:</strong> Busqué las bebidas con el mínimo de calorías (<code>Calories</code>) y filtré los alimentos con porciones de entre 400 g y 500 g para ver sus calorías exactas y hacer gráficas.
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. MIS HALLAZGOS CON MIS GRÁFICAS -->
+    <section class="card">
+      <span class="section-label">4. Mis hallazgos con mis gráficas</span>
+      <h2>Lo que muestran los datos</h2>
+
+      <div class="chart-block">
+        <h3>Gráfica 1: Cantidad de productos por categoría</h3>
+        <p class="chart-caption">
+          Esta gráfica muestra cuántos productos tiene cada categoría del menú y deja ver que <strong>Coffee &amp; Tea</strong> es la categoría con más opciones (<strong>95 productos</strong>), seguida de <strong>Breakfast</strong> (42) y <strong>Smoothies &amp; Shakes</strong> (28).
+        </p>
+        <div class="chart-frame">
+          <img src="grafica1.png" alt="Coffee &amp; Tea concentra la mayor cantidad de productos del menú">
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <h3>Gráfica 2: Promedio de calorías por categoría</h3>
+        <p class="chart-caption">
+          Esta gráfica compara el promedio de calorías por categoría y muestra que <strong>Chicken &amp; Fish</strong> y <strong>Smoothies &amp; Shakes</strong> tienen los promedios calóricos más altos.
+        </p>
+        <div class="chart-frame">
+          <img src="grafica2.png" alt="Chicken &amp; Fish y Smoothies &amp; Shakes lideran el promedio de calorías">
+        </div>
+      </div>
+
+      <div class="chart-block">
+        <h3>Gráfica 3: Tamaño de porción en gramos vs. calorías</h3>
+        <p class="chart-caption">
+          Esta gráfica ubica cada alimento según su peso en gramos y sus calorías, mostrando que porciones más pesadas suelen tener más calorías.
+        </p>
+        <div class="chart-frame">
+          <img src="grafica3.png" alt="A mayor tamaño de porción en gramos, las calorías tienden a ser más altas">
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.75rem;">Los 6 alimentos con porción entre 400 g y 500 g</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Producto (Item)</th>
+              <th>Serving Size (g)</th>
+              <th>Calories</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>McFlurry with Reese's Peanut Butter Cups (Medium)</td>
+              <td>403</td>
+              <td>810</td>
+            </tr>
+            <tr>
+              <td>Big Breakfast with Hotcakes (Regular Biscuit)</td>
+              <td>420</td>
+              <td>1090</td>
+            </tr>
+            <tr>
+              <td>Big Breakfast with Hotcakes and Egg Whites (Regular Biscuit)</td>
+              <td>423</td>
+              <td>990</td>
+            </tr>
+            <tr>
+              <td>Big Breakfast with Hotcakes (Large Biscuit)</td>
+              <td>434</td>
+              <td>1150</td>
+            </tr>
+            <tr>
+              <td>Big Breakfast with Hotcakes and Egg Whites (Large Biscuit)</td>
+              <td>437</td>
+              <td>1050</td>
+            </tr>
+            <tr>
+              <td>McFlurry with M&amp;M’s Candies (Medium)</td>
+              <td>460</td>
+              <td>930</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. MI CONCLUSIÓN -->
+    <section class="card">
+      <span class="section-label">5. Mi conclusión</span>
+      <h2>¿Se cumplió mi hipótesis?</h2>
+      <div class="conclusion-box">
+        <div class="conclusion-title">&#10004; Sí, la hipótesis se cumplió.</div>
+        <ul class="conclusion-list">
+          <li>
+            <strong>Alimentos entre 400 g y 500 g:</strong> Se encontraron <strong>6 productos</strong> (4 desayunos <em>Big Breakfast with Hotcakes</em> y 2 postres <em>McFlurry</em>) con calorías entre <strong>810 y 1,150</strong>, por lo que ninguno supera las 1,500 calorías.
+          </li>
+          <li>
+            <strong>Bebidas con 0 calorías:</strong> Se encontraron <strong>16 bebidas</strong> con <strong>0 calorías</strong> (versiones de <em>Diet Coke</em>, <em>Diet Dr Pepper</em>, <em>Dasani Water Bottle</em>, <em>Iced Tea</em> y <em>Coffee</em>).
+          </li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Ver mi código completo en Python</summary>
+        <pre>import pandas as pd
+import numpy as np
+df = pd.read_csv("menu.csv")
+
+print(df.info())
+print(df.isnull().sum())
+print(df["Category"].value_counts())
+
+
+print(df["Serving Size"].value_counts())
+
+
+def limpiar_serving_size(valor):
+  
+    valor = str(valor).lower()
+     # Caso alimentos en gramos
+    if "g)" in valor:
+        gramos = valor.split("(")[-1].replace("g)", "")
+        return  int(gramos)   
+        
+    # Caso bebidas (tazas)
+    if "cup" in valor or "ml" in valor or "oz" in valor:# Nota: no se valido que los 4 valores con 'oz' fueran bebidas
+        return "cup"
+        
+    return valor #np.nan
+
+df["Serving Size"] = df["Serving Size"].apply(limpiar_serving_size)
+print(df["Serving Size"].value_counts())
+
+alimentos = df[df["Serving Size"] != "cup"].copy()
+
+print("DATAFRAME ALIMENTOS   ########################################################################")
+print(alimentos["Serving Size"].value_counts())
+print("SUMA",alimentos["Serving Size"].sum())
+
+print(alimentos.info())
+
+bebidas = df[df["Serving Size"] == "cup"].copy()
+print(bebidas["Serving Size"].value_counts())
+print(bebidas.info())
+
+print(df["Calories"].value_counts())
+print(df["Calories"].info())
+
+
+print(bebidas[bebidas["Calories"]==bebidas["Calories"].min()][["Item","Serving Size","Calories"]])
+
+racion = alimentos[(alimentos["Serving Size"] &gt;= 400) &amp; (alimentos["Serving Size"] &lt;= 500)].copy()
+print(racion["Serving Size"].value_counts())
+
+print (racion.groupby ('Serving Size')['Calories'].sum())
+
+print(alimentos[(alimentos["Serving Size"] &gt;= 400) &amp; (alimentos["Serving Size"] &lt;= 500)][["Item","Serving Size","Calories"]])
+print(alimentos[(alimentos["Serving Size"] &gt;= 400) &amp; (alimentos["Calories"] &lt;= 1500)][["Item","Serving Size","Calories"]])
+
+# --- Gráficas para presentación ---
+import matplotlib.pyplot as plt
+
+# Gráfica 1: Cantidad de productos por categoría
+conteo_categorias = df["Category"].value_counts()
+print("\n--- Números Gráfica 1: Productos por categoría (Category) ---")
+for categoria, cantidad in conteo_categorias.items():
+    print(f"{categoria}: {cantidad}")
+
+plt.figure(figsize=(10, 5))
+conteo_categorias.sort_values(ascending=True).plot(kind="barh")
+plt.title("Coffee &amp; Tea concentra la mayor cantidad de productos del menú")
+plt.xlabel("Cantidad de productos")
+plt.ylabel("Categoría")
+plt.savefig("grafica1.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Gráfica 2: Promedio de calorías por categoría
+promedio_calorias_cat = df.groupby("Category")["Calories"].mean().sort_values(ascending=False)
+print("\n--- Números Gráfica 2: Promedio de calorías por categoría (Category vs Calories) ---")
+for categoria, prom_cal in promedio_calorias_cat.items():
+    print(f"{categoria}: {prom_cal:.2f}")
+
+plt.figure(figsize=(10, 5))
+promedio_calorias_cat.sort_values(ascending=True).plot(kind="barh")
+plt.title("Chicken &amp; Fish y Smoothies &amp; Shakes lideran el promedio de calorías")
+plt.xlabel("Promedio de calorías")
+plt.ylabel("Categoría")
+plt.savefig("grafica2.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Gráfica 3: Tamaño de porción (g) vs. calorías en alimentos
+print("\n--- Números Gráfica 3: Tamaño de porción (Serving Size) vs Calorías (Calories) en alimentos ---")
+for _, fila in alimentos[["Item", "Serving Size", "Calories"]].iterrows():
+    print(f"{fila['Item']} | {fila['Serving Size']} g | {fila['Calories']} cal")
+
+plt.figure(figsize=(9, 5))
+plt.scatter(alimentos["Serving Size"], alimentos["Calories"], alpha=0.7)
+plt.title("A mayor tamaño de porción en gramos, las calorías tienden a ser más altas")
+plt.xlabel("Tamaño de porción (g)")
+plt.ylabel("Calorías")
+plt.savefig("grafica3.png", dpi=150, bbox_inches="tight")
+plt.close()</pre>
+      </details>
+
+      <details>
+        <summary>Ver resultados que imprimió mi programa</summary>
+        <pre>class 'pandas.DataFrame'&gt;
+RangeIndex: 260 entries, 0 to 259
+Data columns (total 24 columns):
+ #   Column                         Non-Null Count  Dtype  
+---  ------                         --------------  -----  
+ 0   Category                       260 non-null    str    
+ 1   Item                           260 non-null    str    
+ 2   Serving Size                   260 non-null    str    
+ 3   Calories                       260 non-null    int64  
+ 4   Calories from Fat              260 non-null    int64  
+ 5   Total Fat                      260 non-null    float64
+ 6   Total Fat (% Daily Value)      260 non-null    int64  
+ 7   Saturated Fat                  260 non-null    float64
+ 8   Saturated Fat (% Daily Value)  260 non-null    int64  
+ 9   Trans Fat                      260 non-null    float64
+ 10  Cholesterol                    260 non-null    int64  
+ 11  Cholesterol (% Daily Value)    260 non-null    int64  
+ 12  Sodium                         260 non-null    int64  
+ 13  Sodium (% Daily Value)         260 non-null    int64  
+ 14  Carbohydrates                  260 non-null    int64  
+ 15  Carbohydrates (% Daily Value)  260 non-null    int64  
+ 16  Dietary Fiber                  260 non-null    int64  
+ 17  Dietary Fiber (% Daily Value)  260 non-null    int64  
+ 18  Sugars                         260 non-null    int64  
+ 19  Protein                        260 non-null    int64  
+ 20  Vitamin A (% Daily Value)      260 non-null    int64  
+ 21  Vitamin C (% Daily Value)      260 non-null    int64  
+ 22  Calcium (% Daily Value)        260 non-null    int64  
+ 23  Iron (% Daily Value)           260 non-null    int64  
+dtypes: float64(3), int64(18), str(3)
+memory usage: 48.9 KB
+None
+
+Category
+Coffee &amp; Tea          95
+Breakfast             42
+Smoothies &amp; Shakes    28
+Chicken &amp; Fish        27
+Beverages             27
+Beef &amp; Pork           15
+Snacks &amp; Sides        13
+Desserts               7
+Salads                 6
+Name: count, dtype: int64
+
+DATAFRAME ALIMENTOS: 118 entries | SUMA 24109
+DATAFRAME BEBIDAS: 142 entries (Serving Size: cup)
+
+Bebidas con Calories == 0 (16 registros):
+114        Diet Coke (Small)          cup         0
+115       Diet Coke (Medium)          cup         0
+116        Diet Coke (Large)          cup         0
+117        Diet Coke (Child)          cup         0
+122   Diet Dr Pepper (Small)          cup         0
+123  Diet Dr Pepper (Medium)          cup         0
+124   Diet Dr Pepper (Large)          cup         0
+125   Diet Dr Pepper (Child)          cup         0
+136      Dasani Water Bottle          cup         0
+137         Iced Tea (Small)          cup         0
+138        Iced Tea (Medium)          cup         0
+139         Iced Tea (Large)          cup         0
+140         Iced Tea (Child)          cup         0
+145           Coffee (Small)          cup         0
+146          Coffee (Medium)          cup         0
+147           Coffee (Large)          cup         0
+
+Raciones entre 400 g y 500 g (6 registros):
+31       Big Breakfast with Hotcakes (Regular Biscuit)          420      1090
+32         Big Breakfast with Hotcakes (Large Biscuit)          434      1150
+33   Big Breakfast with Hotcakes and Egg Whites (Re...          423       990
+34   Big Breakfast with Hotcakes and Egg Whites (La...          437      1050
+253               McFlurry with M&amp;M’s Candies (Medium)          460       930
+258  McFlurry with Reese's Peanut Butter Cups (Medium)          403       810</pre>
+      </details>
+    </section>
+
+    <div class="footer-actions">
+      <a href="index.html" class="btn-back">&#8592; Volver a index.html</a>
+    </div>
+
+  </main>
+
+</body>
+</html>
