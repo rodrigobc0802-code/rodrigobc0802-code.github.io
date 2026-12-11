@@ -3,20 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rodrigo BC · Programador Python Junior</title>
+  <title>Rodrigo BC · Programador Python Junior &amp; Análisis de Datos</title>
   <style>
     :root {
       --primary: #262dfc;
-      --primary-dark: #191ec7;
-      --primary-soft: #eef0ff;
-      --bg: #f6f7fb;
+      --primary-light: #5258ff;
+      --primary-dark: #171cc9;
+      --primary-soft: rgba(38, 45, 252, 0.08);
+      --primary-border: rgba(38, 45, 252, 0.22);
+      --accent: #00c2ff;
+      --dark: #0b1021;
+      --dark-card: #121933;
+      --bg: #f4f6fc;
       --surface: #ffffff;
-      --text: #182032;
-      --muted: #5b6478;
-      --border: #e4e7f1;
-      --shadow: 0 10px 30px rgba(24, 32, 50, 0.06);
-      --shadow-hover: 0 16px 36px rgba(38, 45, 252, 0.14);
-      --radius: 16px;
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --border: #e5e9f5;
+      --shadow-sm: 0 4px 16px rgba(11, 16, 33, 0.05);
+      --shadow-md: 0 14px 34px rgba(11, 16, 33, 0.08);
+      --shadow-glow: 0 18px 40px rgba(38, 45, 252, 0.18);
+      --radius: 20px;
     }
 
     * {
@@ -34,19 +40,21 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
     }
 
+    /* NAVBAR */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 33, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .nav-inner {
-      max-width: 920px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 14px 24px;
       display: flex;
@@ -56,297 +64,577 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 800;
-      font-size: 1rem;
-      color: var(--text);
+      font-size: 1.08rem;
+      color: #ffffff;
       text-decoration: none;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .brand span {
-      color: var(--primary);
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(38, 45, 252, 0.45);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
     }
 
     .nav-links a {
       text-decoration: none;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.78);
       font-size: 0.92rem;
       font-weight: 600;
       transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: #ffffff;
     }
 
-    header {
-      background: linear-gradient(135deg, #262dfc 0%, #161bb8 55%, #10148a 100%);
+    /* HERO */
+    .hero {
+      position: relative;
+      background: radial-gradient(circle at 82% 20%, rgba(38, 45, 252, 0.42) 0%, transparent 45%),
+                  radial-gradient(circle at 12% 85%, rgba(0, 194, 255, 0.22) 0%, transparent 42%),
+                  linear-gradient(160deg, #090d1c 0%, #0f1736 55%, #162052 100%);
       color: #ffffff;
-      padding: 76px 24px 86px;
-      text-align: center;
+      padding: 76px 24px 96px;
+      overflow: hidden;
     }
 
-    .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #dbeafe;
+      margin-bottom: 20px;
     }
 
-    header h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
     }
 
-    header p {
-      margin: 12px auto 26px;
-      max-width: 580px;
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(90deg, #ffffff 20%, #7dd3fc 65%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
       font-size: 1.15rem;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 540px;
+      margin-bottom: 28px;
     }
 
     .hero-actions {
       display: flex;
-      justify-content: center;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: 14px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 9px;
       background: var(--primary);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
       font-size: 0.96rem;
-      padding: 12px 22px;
-      border-radius: 10px;
-      transition: transform 0.18s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      padding: 13px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:hover {
-      background: var(--primary-dark);
+      background: var(--primary-light);
       transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(25, 30, 199, 0.28);
+      box-shadow: 0 12px 26px rgba(38, 45, 252, 0.42);
     }
 
-    .btn-light {
-      background: #ffffff;
-      color: var(--primary);
-    }
-
-    .btn-light:hover {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
-
-    .btn-outline {
-      background: transparent;
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.1);
       color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
     }
 
-    .btn-outline:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: #ffffff;
-      box-shadow: none;
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
     }
 
+    /* CODE WINDOW CARD IN HERO */
+    .code-window {
+      background: #0d1326;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .window-top {
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .window-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .window-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .code-body {
+      padding: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+
+    .kw { color: #93c5fd; }
+    .fn { color: #67e8f9; }
+    .str { color: #86efac; }
+    .num { color: #fcd34d; }
+    .cmt { color: #64748b; }
+
+    /* MAIN CONTAINER */
     main {
-      max-width: 920px;
-      margin: -34px auto 0;
-      padding: 0 20px 24px;
+      max-width: 1040px;
+      margin: -42px auto 0;
+      padding: 0 24px 40px;
+      position: relative;
+      z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 28px;
     }
 
-    section.card-section {
+    .section-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
     }
 
-    .section-tag {
-      display: inline-block;
-      font-size: 0.76rem;
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       color: var(--primary);
-      margin-bottom: 6px;
+      background: var(--primary-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     h2 {
-      font-size: 1.5rem;
+      font-size: clamp(1.5rem, 3vw, 1.9rem);
       font-weight: 800;
       color: var(--text);
-      margin-bottom: 14px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .about-text {
-      font-size: 1.03rem;
-      color: var(--text);
-    }
-
-    .skills-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    .chip {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .services-grid {
+    /* SOBRE MI BENTO */
+    .about-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 8px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .service-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .service-item h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 6px;
-    }
-
-    .service-item p {
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 18px;
-      margin-top: 8px;
-    }
-
-    .card {
+    .about-copy {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--surface);
-      padding: 22px;
+      gap: 18px;
+    }
+
+    .about-copy strong {
+      color: var(--text);
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tech-tag {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 7px 13px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tech-tag span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .highlight-panel {
+      background: linear-gradient(145deg, #262dfc 0%, #151ab3 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .mini-stat {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 12px;
+    }
+
+    .mini-stat:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .mini-stat-value {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      display: block;
+    }
+
+    .mini-stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    /* SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary-border);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .service-card p {
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    /* PROYECTOS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #ffffff 0%, #f8f9ff 100%);
+      padding: 26px;
       text-decoration: none;
       color: inherit;
       border: 2px solid var(--border);
-      border-radius: 14px;
-      transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 18px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .card:hover {
+    .project-card:hover {
       border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-glow);
     }
 
-    .card h3 {
-      margin: 0 0 8px;
-      color: var(--primary);
-      font-size: 1.1rem;
-      font-weight: 800;
+    .project-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .card-link-hint {
-      margin-top: 14px;
-      font-size: 0.86rem;
+    .repo-pill {
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
-    .projects-cta {
-      margin-top: 22px;
+    .project-card h3 {
+      margin: 0 0 8px;
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 800;
+      word-break: break-word;
     }
 
-    .contact-box {
+    .project-card p {
+      margin: 0 0 16px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .project-meta span {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .project-arrow {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .projects-footer-bar {
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
     }
 
-    .contact-box p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 4px;
+    .projects-footer-bar span {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
     }
 
+    /* CONTACTO */
+    .contact-banner {
+      background: linear-gradient(135deg, #0b1021 0%, #172047 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-banner h2 {
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .contact-banner p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 1rem;
+    }
+
+    .email-highlight {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 7px 14px;
+      border-radius: 10px;
+      color: #93c5fd;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* FOOTER */
     footer {
       text-align: center;
-      padding: 28px 20px 36px;
-      color: var(--muted);
+      padding: 20px 24px 42px;
+      color: var(--text-secondary);
       font-size: 0.92rem;
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
       .nav-links {
-        gap: 12px;
+        gap: 14px;
       }
 
-      header {
-        padding: 56px 20px 68px;
+      .hero {
+        padding: 54px 20px 76px;
       }
 
-      section.card-section {
-        padding: 24px 20px;
+      .section-card,
+      .contact-banner {
+        padding: 26px 20px;
       }
     }
   </style>
 </head>
 <body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
   <nav class="navbar">
     <div class="nav-inner">
-      <a class="brand" href="#">Rodrigo <span>BC</span></a>
+      <a class="brand" href="#">
+        <span class="brand-logo">RB</span>
+        Rodrigo BC
+      </a>
       <div class="nav-links">
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#servicios">Servicios</a>
@@ -356,80 +644,173 @@
     </div>
   </nav>
 
-  <header>
-    <div class="hero-badge">Portafolio &middot; Ciencia de Datos con Python</div>
-    <h1>Rodrigo BC</h1>
-    <p>Programador Python junior enfocado en transformar datos en información clara y visual.</p>
-    <div class="hero-actions">
-      <a class="btn btn-light" href="#proyectos">Ver proyectos</a>
-      <a class="btn btn-outline" href="analisis.html">Ir a mi análisis de datos</a>
+  <!-- HERO PRINCIPAL -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          Python &middot; Pandas &middot; Visualización de Datos
+        </div>
+        <h1>Hola, soy <span class="gradient-text">Rodrigo BC</span></h1>
+        <p class="hero-subtitle">
+          Programador Python junior apasionado por analizar datos reales, resolver problemas con código limpio y crear gráficas fáciles de entender.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="analisis.html">
+            Ver mi análisis de datos
+            <span>&rarr;</span>
+          </a>
+          <a class="btn btn-glass" href="#proyectos">Explorar proyectos</a>
+        </div>
+      </div>
+
+      <!-- TARJETA DE CÓDIGO DECORATIVA -->
+      <div class="code-window" aria-hidden="true">
+        <div class="window-top">
+          <div class="window-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+          </div>
+          <span class="window-title">analisis_datos.py</span>
+        </div>
+        <div class="code-body">
+          <div><span class="kw">import</span> pandas <span class="kw">as</span> pd</div>
+          <div><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt</div>
+          <br>
+          <div><span class="cmt"># Explorando 260 productos del menú</span></div>
+          <div>df = pd.<span class="fn">read_csv</span>(<span class="str">"menu.csv"</span>)</div>
+          <div>resumen = df.<span class="fn">groupby</span>(<span class="str">"Category"</span>)[<span class="str">"Calories"</span>].<span class="fn">mean</span>()</div>
+          <br>
+          <div><span class="fn">print</span>(<span class="str">"Hipótesis comprobada:"</span>, <span class="num">True</span>)</div>
+        </div>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="sobre-mi" class="card-section">
-      <span class="section-tag">Perfil</span>
-      <h2>Sobre mí</h2>
-      <p class="about-text">
-        Me encanta programar en Python para resolver problemas y descubrir qué cuentan los datos. Disfruto mucho crear mis propios proyectos, experimentar con código y hacer gráficas fáciles de entender.
-      </p>
-      <div class="skills-row">
-        <span class="chip">Python</span>
-        <span class="chip">Pandas</span>
-        <span class="chip">Gráficas y visualización</span>
-        <span class="chip">Análisis exploratorio</span>
+    <!-- SOBRE MÍ -->
+    <section id="sobre-mi" class="section-card">
+      <div class="section-header">
+        <span class="section-eyebrow">Sobre mí</span>
+        <h2>Convirtiendo datos en respuestas claras</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            Me encanta programar en <strong>Python</strong> para resolver problemas y descubrir qué cuentan los datos. Disfruto mucho crear mis propios proyectos, experimentar con código y hacer <strong>gráficas fáciles de entender</strong> para cualquier persona.
+          </p>
+          <div class="tech-tags">
+            <span class="tech-tag"><span></span>Python</span>
+            <span class="tech-tag"><span></span>Pandas</span>
+            <span class="tech-tag"><span></span>Matplotlib</span>
+            <span class="tech-tag"><span></span>Limpieza de datos</span>
+            <span class="tech-tag"><span></span>GitHub Pages</span>
+          </div>
+        </div>
+        <div class="highlight-panel">
+          <div class="mini-stat">
+            <span class="mini-stat-value">Python + Pandas</span>
+            <span class="mini-stat-label">Enfoque principal en manipulación y análisis de tablas</span>
+          </div>
+          <div class="mini-stat">
+            <span class="mini-stat-value">100% Visual</span>
+            <span class="mini-stat-label">Gráficas diseñadas para comunicar hallazgos al instante</span>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="servicios" class="card-section">
-      <span class="section-tag">Lo que hago</span>
-      <h2>Servicios</h2>
+    <!-- SERVICIOS -->
+    <section id="servicios" class="section-card">
+      <div class="section-header">
+        <span class="section-eyebrow">Servicios</span>
+        <h2>¿En qué puedo ayudarte?</h2>
+      </div>
       <div class="services-grid">
-        <div class="service-item">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </div>
           <h3>Análisis de datos con Python y Pandas</h3>
-          <p>Limpieza, organización y exploración de tablas para responder preguntas concretas con datos reales.</p>
+          <p>Limpieza, filtrado y agrupación de bases de datos para comprobar hipótesis y encontrar patrones reales.</p>
         </div>
-        <div class="service-item">
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
           <h3>Gráficas para entender información</h3>
-          <p>Visualizaciones claras y directas para comunicar hallazgos sin complicaciones.</p>
+          <p>Creación de gráficas claras y bien tituladas para presentar resultados de forma visual y directa.</p>
         </div>
-        <div class="service-item">
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
           <h3>Programas sencillos en Python</h3>
-          <p>Scripts útiles y ordenados para automatizar tareas y analizar información paso a paso.</p>
+          <p>Desarrollo de scripts prácticos y ordenados para automatizar cálculos y procesar archivos CSV.</p>
         </div>
       </div>
     </section>
 
-    <section id="proyectos" class="card-section">
-      <span class="section-tag">Portafolio</span>
-      <h2>Proyectos</h2>
+    <!-- PROYECTOS -->
+    <section id="proyectos" class="section-card">
+      <div class="section-header">
+        <span class="section-eyebrow">Portafolio</span>
+        <h2>Proyectos</h2>
+      </div>
       <div class="grid">
-        <a class="card" href="https://github.com/rodrigobc0802-code/analisisdemenumcdonals">
+        <a class="project-card" href="https://github.com/rodrigobc0802-code/analisisdemenumcdonals">
           <div>
+            <div class="project-top">
+              <span class="repo-pill">Repositorio GitHub</span>
+            </div>
             <h3>analisisdemenumcdonals</h3>
             <p>Mi análisis de datos con Pandas</p>
+            <div class="project-meta">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>Matplotlib</span>
+              <span>260 productos</span>
+            </div>
           </div>
-          <span class="card-link-hint">Ver repositorio en GitHub &rarr;</span>
+          <span class="project-arrow">Ver código en GitHub &rarr;</span>
         </a>
       </div>
-      <div class="projects-cta">
+
+      <div class="projects-footer-bar">
+        <span>Explora la presentación completa con gráficas, hipótesis y conclusiones:</span>
         <a class="btn" href="analisis.html">Ver mi análisis de datos</a>
       </div>
     </section>
 
-    <section id="contacto" class="card-section">
-      <span class="section-tag">Hablemos</span>
-      <h2>Contacto</h2>
-      <div class="contact-box">
-        <div>
-          <p style="color: var(--text); font-size: 1rem;">Escríbeme: <b>rodrigo.bc.0802@gmail.com</b></p>
-          <p>Abierto a proyectos de práctica, análisis de datos y aprendizaje en Python.</p>
-        </div>
+    <!-- CONTACTO -->
+    <section id="contacto" class="contact-banner">
+      <div>
+        <h2>Contacto</h2>
+        <p>¿Quieres platicar sobre Python, datos o algún proyecto?</p>
+        <div class="email-highlight">Escríbeme: <b>rodrigo.bc.0802@gmail.com</b></div>
+      </div>
+      <div class="contact-actions">
         <a class="btn" href="mailto:rodrigo.bc.0802@gmail.com">Enviar correo</a>
       </div>
     </section>
   </main>
 
   <footer>Hecho con Python, Pandas y GitHub Pages</footer>
+
 </body>
 </html>
